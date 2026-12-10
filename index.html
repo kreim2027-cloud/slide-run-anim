@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1b2a">
+<title>SLIDE RUN</title>
+<link rel="stylesheet" href="./src/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%F0%9F%8F%83%3C/text%3E%3C/svg%3E">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./js/three.module.js",
+    "three/addons/": "./js/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="hud" class="hud hidden">
+  <div class="hud-card">
+    <span class="hud-label">المسافة</span>
+    <span class="hud-value"><span id="distance">0</span><small>م</small></span>
+  </div>
+  <div class="hud-card">
+    <span class="hud-label">العملات</span>
+    <span class="hud-value"><span id="coins">0</span><small>◆</small></span>
+  </div>
+</div>
+
+<div id="start" class="overlay">
+  <div class="panel">
+    <h1>SLIDE RUN</h1>
+    <p class="sub">المحارب بيجري على الطريق. اسحب عشان تتحرك.</p>
+    <ul class="hints">
+      <li><span class="key">→ ←</span> تغيير الحارة</li>
+      <li><span class="key">↑</span> نطة</li>
+      <li><span class="key">↓</span> سلايد</li>
+    </ul>
+    <button id="startBtn" class="btn">ابدأ</button>
+  </div>
+</div>
+
+<div id="over" class="overlay hidden">
+  <div class="panel">
+    <h1>خلصت</h1>
+    <div class="score-row"><span>المسافة</span><strong><span id="finalDistance">0</span> م</strong></div>
+    <div class="score-row"><span>العملات</span><strong><span id="finalCoins">0</span> ◆</strong></div>
+    <div class="score-row best"><span>أحسن نتيجة</span><strong><span id="best">0</span> م</strong></div>
+    <button id="againBtn" class="btn">العب تاني</button>
+  </div>
+</div>
+
+<div id="loading" class="overlay"><div class="panel"><p class="sub">بتحميل الفارس…</p></div></div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
