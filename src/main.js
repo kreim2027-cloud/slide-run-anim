@@ -552,10 +552,11 @@ function load(url) {
 }
 
 async function init() {
-  const [knight, basic, advanced] = await Promise.all([
+  const [knight, basic, advanced, general] = await Promise.all([
     load('./assets/Barbarian.glb'),
     load('./assets/MovementBasic.glb'),
     load('./assets/MovementAdvanced.glb'),
+    load('./assets/General.glb'),
   ]);
 
   const model = knight.scene;
@@ -577,7 +578,7 @@ async function init() {
   player.root.rotation.y = FACE_Y;
 
   mixer = new THREE.AnimationMixer(model);
-  const clips = [...basic.animations, ...advanced.animations];
+  const clips = [...basic.animations, ...advanced.animations, ...general.animations];
   for (const clip of clips) {
     const a = mixer.clipAction(clip);
     actions[clip.name] = a;
