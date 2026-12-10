@@ -604,7 +604,7 @@ function updatePlayer(dt) {
       player.y = 0;
       player.vy = 0;
       player.jumping = false;
-      play('Running_A', 0.12, { restart: false });
+      if (state.mode === 'playing') play('Running_A', 0.12, { restart: false });
     }
   }
   player.root.position.y = player.y;
@@ -614,7 +614,7 @@ function updatePlayer(dt) {
     if (player.sliding <= 0) {
       player.sliding = 0;
       player.height = PLAYER_HEIGHT;
-      if (!player.jumping) play('Running_A', 0.12, { restart: false });
+      if (!player.jumping && state.mode === 'playing') play('Running_A', 0.12, { restart: false });
     }
   }
 }
